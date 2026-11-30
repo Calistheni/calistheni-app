@@ -92,15 +92,17 @@
   margin: 0 0 10px;
   padding: 0;
   border-radius: 9999px;
+  background: radial-gradient(circle, white 12px, transparent 12px);
 }
 
 .calistheni-parks-map .mapboxgl-ctrl-attrib.mapboxgl-compact .mapboxgl-ctrl-attrib-button {
   width: 40px;
   height: 40px;
   border-radius: 9999px;
+  background-color: transparent;
   background-position: center;
   background-repeat: no-repeat;
-  background-size: 24px;
+  background-size: 20px;
 }
 
 .calistheni-parks-map .mapboxgl-ctrl-attrib.mapboxgl-compact-show {
@@ -115,6 +117,7 @@
   padding: 10px 12px 10px 44px;
   border-radius: 12px;
   box-sizing: border-box;
+  background: white;
 }
 
 .calistheni-parks-map .mapboxgl-popup.calistheni-park-popup {
