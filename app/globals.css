@@ -50,7 +50,6 @@
 }
 [data-parks-map] {
   /* Room for the logo and the opened, wrapping attribution control. */
-  --parks-map-attribution-clearance: 5rem;
   --parks-map-bottom-inset: env(safe-area-inset-bottom);
 }
 
@@ -78,12 +77,44 @@
 }
 
 .calistheni-parks-map .mapboxgl-ctrl-bottom-left {
-  left: env(safe-area-inset-left);
-  right: calc(env(safe-area-inset-right) + 7rem);
+  left: calc(env(safe-area-inset-left) + 8.5rem);
+  right: env(safe-area-inset-right);
 }
 
 .calistheni-parks-map .mapboxgl-ctrl-bottom-right {
   right: env(safe-area-inset-right);
+}
+
+.calistheni-parks-map .mapboxgl-ctrl-attrib.mapboxgl-compact {
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  margin: 0 0 10px;
+  padding: 0;
+  border-radius: 9999px;
+}
+
+.calistheni-parks-map .mapboxgl-ctrl-attrib.mapboxgl-compact .mapboxgl-ctrl-attrib-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 24px;
+}
+
+.calistheni-parks-map .mapboxgl-ctrl-attrib.mapboxgl-compact-show {
+  position: absolute;
+  bottom: 50px;
+  left: -8.5rem;
+  width: max-content;
+  max-width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 2rem);
+  height: auto;
+  min-height: 40px;
+  margin: 0 0 10px 1rem;
+  padding: 10px 12px 10px 44px;
+  border-radius: 12px;
+  box-sizing: border-box;
 }
 
 .calistheni-parks-map .mapboxgl-popup.calistheni-park-popup {

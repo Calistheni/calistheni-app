@@ -3088,13 +3088,13 @@ const ParksMap = forwardRef<ParksMapHandle, ParksMapProps>(function ParksMap(
         </div>
 
         {!HAS_VALID_MAPBOX_ACCESS_TOKEN ? (
-          <div className="absolute right-[calc(env(safe-area-inset-right)+1rem)] bottom-[calc(var(--parks-map-bottom-inset)+var(--parks-map-attribution-clearance)+3rem)] left-[calc(env(safe-area-inset-left)+1rem)] z-30 rounded-md border border-border bg-popover p-3 shadow-lg sm:right-auto sm:max-w-sm">
+          <div className="absolute right-[calc(env(safe-area-inset-right)+1rem)] bottom-[calc(var(--parks-map-bottom-inset)+6rem)] left-[calc(env(safe-area-inset-left)+1rem)] z-30 rounded-md border border-border bg-popover p-3 shadow-lg sm:right-auto sm:max-w-sm">
             <p className="text-sm text-muted-foreground" role="status">
               The map is unavailable because Mapbox is not configured correctly.
             </p>
           </div>
         ) : viewportError ? (
-          <div className="absolute right-[calc(env(safe-area-inset-right)+1rem)] bottom-[calc(var(--parks-map-bottom-inset)+var(--parks-map-attribution-clearance)+3rem)] left-[calc(env(safe-area-inset-left)+1rem)] z-30 rounded-md border border-border bg-popover p-3 shadow-lg sm:right-auto sm:max-w-sm">
+          <div className="absolute right-[calc(env(safe-area-inset-right)+1rem)] bottom-[calc(var(--parks-map-bottom-inset)+6rem)] left-[calc(env(safe-area-inset-left)+1rem)] z-30 rounded-md border border-border bg-popover p-3 shadow-lg sm:right-auto sm:max-w-sm">
             <p className="text-sm text-muted-foreground" role="status">{viewportError}</p>
             <Button
               className="mt-2"
@@ -3145,7 +3145,7 @@ const ParksMap = forwardRef<ParksMapHandle, ParksMapProps>(function ParksMap(
       </div>
 
       <div
-        className={`pointer-events-none absolute right-[calc(env(safe-area-inset-right)+1rem)] bottom-[calc(var(--parks-map-bottom-inset)+var(--parks-map-attribution-clearance))] left-[calc(env(safe-area-inset-left)+1rem)] z-40 flex items-start gap-2 transition-opacity duration-200 ${
+        className={`pointer-events-none absolute bottom-[calc(var(--parks-map-bottom-inset)+10px)] left-[calc(env(safe-area-inset-left)+1rem)] z-40 flex w-[7rem] items-center transition-opacity duration-200 ${
           isMapInitializing ? "opacity-0" : "opacity-100"
         }`}
         aria-hidden={isMapInitializing || undefined}
