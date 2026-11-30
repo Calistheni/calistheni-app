@@ -31,6 +31,24 @@ export function meaningfulFoodBrand(brandName: string | null | undefined, foodNa
   return value;
 }
 
+/** Returns the provider's product page only when the photo path agrees with the food barcode. */
+export function openFoodFactsPhotoSource(imageUrl: string | null, barcode: string | null) {
+  if (!imageUrl || !barcode || !/^\d{8,14}$/.test(barcode)) return null;
+
+  try {
+    const image = new URL(imageUrl);
+    const productImagePath = /^\/images\/products\/((?:\d{3}\/){3}\d{3,5}|\d{8,14})\/[^/]+$/;
+    const imageBarcode = productImagePath.exec(image.pathname)?.[1].replaceAll("/", "");
+    if (image.origin === "https://images.openfoodfacts.org" && imageBarcode === barcode) {
+      return `https://world.openfoodfacts.org/product/${barcode}`;
+    }
+  } catch {
+    return null;
+  }
+
+  return null;
+}
+
 /** User-facing classification only; provider identity remains available in result metadata. */
 export function foodResultClassification(food: FoodResultPresentation) {
   if (food.source === "USER") {

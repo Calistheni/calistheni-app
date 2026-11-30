@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { NutritionAmountInput } from "@/components/nutrition/NutritionAmountInput";
 import { FoodVisual } from "@/components/nutrition/FoodVisual";
-import { meaningfulFoodBrand } from "@/lib/nutrition/food-display";
+import { meaningfulFoodBrand, openFoodFactsPhotoSource } from "@/lib/nutrition/food-display";
 import { resolveFoodForUse } from "@/lib/nutrition/food-use-client";
 import { isValidNutritionAmount } from "@/lib/nutrition/amount-input";
 
@@ -235,6 +235,9 @@ export function FoodDetailsDialog({
 
   const food = detail?.food;
   const brandName = meaningfulFoodBrand(food?.brandName, food?.name);
+  const photoSource = food?.source.provider === "OPEN_FOOD_FACTS"
+    ? openFoodFactsPhotoSource(food.images.front, food.barcode)
+    : null;
   // Provider image hosts are explicitly allowlisted in next.config.ts.
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -295,6 +298,13 @@ export function FoodDetailsDialog({
                   <p className="mt-1 text-xs text-muted-foreground">
                     {food.source.completeness.toLowerCase()} nutrition
                   </p>
+                  {photoSource ? (
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Photo from {" "}
+                      <a href={photoSource} className="underline underline-offset-4">Open Food Facts</a> {" "}
+                      (<a href="https://creativecommons.org/licenses/by-sa/3.0/" className="underline underline-offset-4">CC BY-SA 3.0</a>)
+                    </p>
+                  ) : null}
                   {detail?.kind === "EXTERNAL" ? (
                     <p className="mt-1 text-xs text-muted-foreground">
                       Not yet saved to Calistheni

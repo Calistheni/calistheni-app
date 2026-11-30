@@ -3087,13 +3087,13 @@ const ParksMap = forwardRef<ParksMapHandle, ParksMapProps>(function ParksMap(
         </div>
 
         {!HAS_VALID_MAPBOX_ACCESS_TOKEN ? (
-          <div className="absolute right-4 bottom-4 left-4 z-30 rounded-md border border-border bg-popover p-3 shadow-lg sm:right-auto sm:max-w-sm">
+          <div className="absolute right-[calc(env(safe-area-inset-right)+1rem)] bottom-[calc(env(safe-area-inset-bottom)+var(--parks-map-attribution-clearance)+3rem)] left-[calc(env(safe-area-inset-left)+1rem)] z-30 rounded-md border border-border bg-popover p-3 shadow-lg sm:right-auto sm:max-w-sm">
             <p className="text-sm text-muted-foreground" role="status">
               The map is unavailable because Mapbox is not configured correctly.
             </p>
           </div>
         ) : viewportError ? (
-          <div className="absolute right-4 bottom-4 left-4 z-30 rounded-md border border-border bg-popover p-3 shadow-lg sm:right-auto sm:max-w-sm">
+          <div className="absolute right-[calc(env(safe-area-inset-right)+1rem)] bottom-[calc(env(safe-area-inset-bottom)+var(--parks-map-attribution-clearance)+3rem)] left-[calc(env(safe-area-inset-left)+1rem)] z-30 rounded-md border border-border bg-popover p-3 shadow-lg sm:right-auto sm:max-w-sm">
             <p className="text-sm text-muted-foreground" role="status">{viewportError}</p>
             <Button
               className="mt-2"
@@ -3144,7 +3144,7 @@ const ParksMap = forwardRef<ParksMapHandle, ParksMapProps>(function ParksMap(
       </div>
 
       <div
-        className={`pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom)+1rem)] left-4 z-40 flex max-w-[calc(100%-2rem)] items-start gap-2 transition-opacity duration-200 sm:bottom-4 sm:left-4 ${
+        className={`pointer-events-none absolute right-[calc(env(safe-area-inset-right)+1rem)] bottom-[calc(env(safe-area-inset-bottom)+var(--parks-map-attribution-clearance))] left-[calc(env(safe-area-inset-left)+1rem)] z-40 flex items-start gap-2 transition-opacity duration-200 ${
           isMapInitializing ? "opacity-0" : "opacity-100"
         }`}
         aria-hidden={isMapInitializing || undefined}

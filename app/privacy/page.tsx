@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   description: "How Calistheni handles personal information.",
 };
 
+const policyLinkClass = "underline underline-offset-4";
+
 export default function PrivacyPage() {
   return (
     <>
@@ -85,10 +87,12 @@ export default function PrivacyPage() {
               Calistheni is hosted on Vercel, uses Neon PostgreSQL for
               application data, and uses Cloudflare R2 for application media.
               These providers process information as part of delivering the
-              service. Operational and security logs can include technical
-              events, request paths, and URL parameters. This can include terms
-              from searches that use URLs, such as exercise and people searches.
-              Log access and retention depend on the service and its settings.
+              service. Vercel request records can include a request path,
+              browser or app information, and a country inferred from the
+              request&apos;s IP address. Calistheni sends some searches, such as
+              exercise and people searches, as URL parameters. Operational logs
+              are used to run, secure, and troubleshoot the service. Whether a
+              provider retains URL parameters depends on the service and its settings.
             </p>
           </section>
 
@@ -98,31 +102,39 @@ export default function PrivacyPage() {
               Optional AI nutrition features ask you to confirm before sending
               information to OpenAI. Depending on the feature, Calistheni sends a
               meal or nutrition-label photo, a meal description, or food names
-              and context for matching or proposing a nutrition entry. You can
-              decline and use food search or manual entry. Calistheni does not
-              add the submitted AI photos to your profile. Nutrition entries you
-              choose to save are stored in your account.
+              and context to identify foods, read label values, match foods to
+              catalogue entries, or suggest nutrition values for a missing
+              food. You can decline and use food search or manual entry.
+              Calistheni does not add the submitted AI photos to your profile.
+              Nutrition entries you choose to save are stored in your account.
             </p>
             <p>
               Calistheni sends OpenAI Responses API requests with{" "}
-              <code>store: false</code>. OpenAI may still retain request content
-              for abuse monitoring. Its published default is up to 30 days,
-              subject to exceptions. The retention controls on Calistheni&apos;s
-              OpenAI account have not been verified here. Avoid including
-              personal details unrelated to the food or label.
+              <code>store: false</code>. This setting does not control OpenAI&apos;s
+              abuse-monitoring logs. Under its {" "}
+              <a className={policyLinkClass} href="https://platform.openai.com/docs/guides/your-data">published API data controls</a>, {" "}
+              those logs may contain request content and are retained by default
+              for up to 30 days, subject to documented exceptions. The
+              production key&apos;s project and any retention override are
+              unconfirmed. Avoid including personal details unrelated to the food or label.
             </p>
             <p>
-              Food search can send a search term to USDA FoodData Central or
-              Open Food Facts, and barcode lookup can send a barcode to Open
-              Food Facts. The synchronized Fineli catalogue is searched locally;
-              an individual search is not sent to Fineli. Calistheni stores nutrition entries
-              you save in your account. The app does not offer a saved food
-              search history. Food search terms are sent in the
-              authenticated search or barcode-lookup request body and may be
-              sent to the selected food provider. Barcode values are not stored
-              in Calistheni activity records. Provider-side logging and retention
-              practices depend on those services and are not controlled by
-              Calistheni.
+              When Calistheni checks external food sources, its server may
+              send food search terms to {" "}
+              <a className={policyLinkClass} href="https://fdc.nal.usda.gov/api-guide/">USDA FoodData Central</a> {" "}
+              or {" "}
+              <a className={policyLinkClass} href="https://world.openfoodfacts.org/terms-of-use">Open Food Facts</a>, {" "}
+              a barcode to Open Food Facts, or a provider&apos;s food ID to
+              retrieve or refresh nutrition details. These requests do not
+              include your Calistheni account ID. Fineli data is imported into
+              Calistheni&apos;s catalogue and searched on our server. We do not
+              send individual searches to Fineli. Calistheni can retain returned
+              food records and their sources in its catalogue. The app does not
+              offer a saved food search history. Barcode values are not stored
+              in Calistheni activity records. We have not verified whether USDA
+              FoodData Central or Open Food Facts keeps or analyzes search terms
+              or barcodes after answering a request. You can use manual nutrition
+              entry without searching or scanning a barcode.
             </p>
           </section>
 
@@ -130,12 +142,14 @@ export default function PrivacyPage() {
             <h2 className="text-xl font-semibold text-foreground">Location and maps</h2>
             <p>
               Mapbox provides map styles, tiles, and related map services for
-              park discovery and park submission. If you choose the map&apos;s
-              location control, iOS/browser location is used to center the map
-              and find nearby parks. Permission is optional; you can browse or
-              move the map manually. Calistheni does not keep a location history
-              for map browsing. Map requests necessarily reveal the viewed map
-              area to Mapbox. When you choose Directions, Calistheni passes the
+              park discovery and park submission. Its tile requests reveal the
+              area shown on the map. If you choose the map&apos;s location control,
+              iOS or your browser supplies a location to center the map and
+              find nearby parks. Centering the map on your location changes the
+              area requested from Mapbox. You can deny or revoke location access
+              in iOS Settings or your browser and browse the map manually.
+              Calistheni does not keep a device location history for map browsing.
+              When you choose Directions, Calistheni passes the
               park coordinates and, where supported, the park name to Apple Maps
               or Google Maps. The selected provider handles directions under
               its own privacy policy. Calistheni checks park
@@ -144,14 +158,17 @@ export default function PrivacyPage() {
               check itself.
             </p>
             <p>
-              Mapbox GL JS sends map and style usage events and collects map
-              performance metrics, which can include load timing, browser
-              information, and display characteristics. It uses a rotating
-              identifier stored in the browser or app WebView for map usage
-              events. Calistheni does not attach its account ID to those events.
-              Mapbox receives network information such as IP addresses when
-              serving requests. Retention and linkage within Mapbox depend on
-              its data handling and have not been independently verified here.
+              Mapbox GL JS sends map and style usage events with a rotating
+              browser or WebView identifier. It also sends performance metrics,
+              which can include load timing, browser information, and display
+              characteristics. Calistheni does not attach an account ID to those
+              events. Mapbox receives IP addresses when serving requests and
+              reports aggregate map usage by country. Map requests and usage
+              events can occur when you browse with location access turned off.
+              See the {" "}
+              <a className={policyLinkClass} href="https://www.mapbox.com/legal/privacy">Mapbox Privacy Policy</a>.
+              We have not verified how long Mapbox retains these events or
+              whether it can link performance events to a device or person.
             </p>
             <p>
               When you submit or edit a park photo, Calistheni may read GPS

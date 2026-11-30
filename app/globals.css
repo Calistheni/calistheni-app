@@ -48,6 +48,25 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 }
+[data-parks-map] {
+  /* Room for the logo and the opened, wrapping attribution control. */
+  --parks-map-attribution-clearance: 5rem;
+}
+
+.calistheni-parks-map .mapboxgl-ctrl-bottom-left,
+.calistheni-parks-map .mapboxgl-ctrl-bottom-right {
+  bottom: env(safe-area-inset-bottom);
+}
+
+.calistheni-parks-map .mapboxgl-ctrl-bottom-left {
+  left: env(safe-area-inset-left);
+}
+
+.calistheni-parks-map .mapboxgl-ctrl-bottom-right {
+  left: calc(env(safe-area-inset-left) + 9rem);
+  right: env(safe-area-inset-right);
+}
+
 .calistheni-parks-map .mapboxgl-popup.calistheni-park-popup {
   /* Mapbox owns this DOM subtree, so give the park popup an explicit dark
      token scope instead of depending on inheritance from the app theme root. */
