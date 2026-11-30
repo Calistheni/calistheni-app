@@ -2788,7 +2788,7 @@ const ParksMap = forwardRef<ParksMapHandle, ParksMapProps>(function ParksMap(
       new mapboxgl.AttributionControl({
         compact: true,
       }),
-      "bottom-left"
+      "top-left"
     );
 
     const resizeObserver = new ResizeObserver((entries) => {
@@ -3109,7 +3109,7 @@ const ParksMap = forwardRef<ParksMapHandle, ParksMapProps>(function ParksMap(
         ) : null}
       </div>
 
-      <div className="pointer-events-none absolute top-[calc(env(safe-area-inset-top)+1rem)] right-12 left-24 z-30 flex justify-center sm:top-4 sm:right-0 sm:left-0">
+      <div className="pointer-events-none absolute top-[calc(env(safe-area-inset-top)+1rem)] right-12 left-36 z-30 flex justify-center sm:top-4 sm:right-12 sm:left-40">
         <div className="pointer-events-auto w-fit max-w-full">
           <Button
             type="button"
